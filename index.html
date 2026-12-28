@@ -136,7 +136,7 @@ async function readItem(file){
   const v=await openVideo(file); try{ const d=isFinite(v.duration)?v.duration:5; await seek(v,Math.min(d*.35,Math.max(0,d-.1))); return{file,poster:shrink(v,v.videoWidth,v.videoHeight,480),asp:v.videoWidth/v.videoHeight,dur:d} } finally{ closeVideo(v) }
 }
 const COUNTER="https://recapmaker.goatcounter.com/count";   // visits and button taps only: never clips, file names or typed words
-function tally(what,each){ if(!COUNTER||navigator.webdriver)return; const q={p:what||"/recap-maker",t:what||"Recap Maker",s:screen.width,rnd:Math.random().toString(36).slice(2,7)},from=new URLSearchParams(location.search).get("ref"); if(what)q.e="true"; else{ q.r=document.referrer; if(from)q.q="?ref="+encodeURIComponent(from.slice(0,40)) } if(each)q.ns="1"; new Image().src=COUNTER+"?"+new URLSearchParams(q) }
+function tally(what,each){ if(!COUNTER||navigator.webdriver)return; const q={p:what||"/recap-maker",t:what||"Recap Maker",s:screen.width,rnd:Math.random().toString(36).slice(2,7)},from=new URLSearchParams(location.search).get("ref"); if(what)q.e="true"; else if(from)q.q="?ref="+encodeURIComponent(from.slice(0,40)); else q.r=document.referrer; if(each)q.ns="1"; new Image().src=COUNTER+"?"+new URLSearchParams(q) }
 tally();
 let stopped=false, effect="float"; const halt=()=>{ if(stopped)throw Error("stopped") };
 async function readFrames(it,secs,max,tick,fps=SRCFPS,each){       // small stills from the middle of the clip
